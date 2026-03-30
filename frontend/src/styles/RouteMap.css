@@ -1,0 +1,43 @@
+.route-container{
+background:white;
+padding:20px;
+border-radius:10px;
+}
+
+.route-inputs{
+display:flex;
+gap:10px;
+margin-bottom:15px;
+}
+
+.route-inputs input{
+padding:10px;
+border:1px solid #ccc;
+border-radius:6px;
+}
+
+.route-inputs button{
+background:#22c55e;
+color:white;
+border:none;
+padding:10px 14px;
+border-radius:6px;
+cursor:pointer;
+}
+
+.map{
+height:400px;
+width:100%;
+margin-bottom:20px;
+}
+
+.route-info{
+display:flex;
+gap:20px;
+}
+
+.route-card{
+background:#f1f5f9;
+padding:10px;
+border-radius:6px;
+}

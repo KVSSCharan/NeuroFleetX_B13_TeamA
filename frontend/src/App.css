@@ -1,0 +1,98 @@
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+/* MAIN BACKGROUND */
+
+.container {
+  height: 100vh;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+
+  background-image: url("./assets/fleet-bg.png");
+  background-size: cover;
+  background-position: center;
+}
+
+/* FORM POSITION */
+
+.form-wrapper {
+  width: 40%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  height: 100%;
+  overflow-y: auto; /* allows scrolling if form grows */
+}
+
+/* CARD */
+
+.card {
+  background: white;
+  padding: 35px;
+  width: 380px;
+  max-height: 90vh;
+  overflow-y: auto;
+
+  border-radius: 10px;
+
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.card h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* FORM ELEMENTS */
+
+input,
+select {
+  width: 100%;
+  padding: 11px;
+  margin: 10px 0;
+
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+/* BUTTON */
+
+button {
+  width: 100%;
+  padding: 12px;
+
+  background-color: #2c5364;
+  color: white;
+
+  border: none;
+  border-radius: 5px;
+
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+button:hover {
+  background-color: #203a43;
+}
+
+/* SWITCH TEXT */
+
+.switch {
+  margin-top: 15px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.switch span {
+  color: #2c5364;
+  cursor: pointer;
+  font-weight: bold;
+}

@@ -1,0 +1,97 @@
+.customer-dashboard{
+display:flex;
+min-height:100vh;
+background:#f4f6f8;
+font-family:Segoe UI;
+}
+
+.sidebar{
+width:230px;
+background:#0f172a;
+color:white;
+padding:20px;
+display:flex;
+flex-direction:column;
+}
+
+.sidebar h2{
+margin-bottom:30px;
+}
+
+.sidebar button{
+background:none;
+border:none;
+color:white;
+padding:12px;
+margin-bottom:10px;
+text-align:left;
+cursor:pointer;
+border-radius:6px;
+}
+
+.sidebar button:hover{
+background:#1e293b;
+}
+
+.main{
+flex:1;
+display:flex;
+flex-direction:column;
+}
+
+.content{
+padding:30px;
+}
+
+/* CARD */
+
+.card{
+background:white;
+padding:20px;
+border-radius:12px;
+box-shadow:0 6px 14px rgba(0,0,0,0.06);
+margin-bottom:20px;
+}
+
+/* TRIP FORM */
+
+.trip-form{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+margin-top:10px;
+}
+
+.trip-form input{
+padding:10px;
+border:1px solid #ddd;
+border-radius:6px;
+}
+
+.trip-form button{
+background:#22c55e;
+border:none;
+padding:10px;
+color:white;
+border-radius:6px;
+cursor:pointer;
+grid-column:span 2;
+}
+
+/* TABLE */
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th{
+background:#1e293b;
+color:white;
+padding:10px;
+}
+
+td{
+padding:10px;
+border-bottom:1px solid #eee;
+}
