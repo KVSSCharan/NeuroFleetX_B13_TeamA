@@ -1,0 +1,160 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeuroFleetX - Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1600&q=80') no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.login-box {
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    width: 100%;
+    max-width: 400px;
+}
+
+.login-box h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #1e293b;
+}
+
+.login-box label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #1e293b;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+    outline: none;
+    transition: border 0.2s;
+}
+
+.login-box input:focus {
+    border: 1px solid #3b82f6;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    background-color: #3b82f6;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.login-box button:hover {
+    background-color: #2563eb;
+}
+
+.error {
+    color: #ef4444;
+    margin-top: 10px;
+    font-size: 14px;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+    <h2>Login</h2>
+
+    <label>Email</label>
+    <input type="email" id="email" placeholder="Enter your email">
+
+    <label>Password</label>
+    <input type="password" id="password" placeholder="Enter your password">
+
+    <button onclick="login()">Login</button>
+
+    <div class="error" id="errorMsg"></div>
+</div>
+
+<script>
+async function login() {
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    if (!email || !password) {
+        document.getElementById("errorMsg").innerText = "Please fill all fields.";
+        return;
+    }
+
+    try {
+        const response = await fetch("http://localhost:8080/api/auth/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                email: email,
+                password: password
+            })
+        });
+
+        const result = await response.text();
+
+        if (result.includes("Login Successful")) {
+
+            alert(result);
+
+            // Save login state
+            localStorage.setItem("loggedInUser", email);
+            localStorage.setItem("userRole", result.split("Role: ")[1]);
+
+            // Role-based redirection
+            if (result.includes("ADMIN")) {
+                window.location.href = "admin.html";
+            }
+            else if (result.includes("FLEET_MANAGER")) {
+                window.location.href = "manager.html";
+            }
+            else if (result.includes("DRIVER")) {
+                window.location.href = "driver.html";
+            }
+            else {
+                window.location.href = "customer.html";
+            }
+
+        } else {
+            document.getElementById("errorMsg").innerText = result;
+        }
+
+    } catch (error) {
+        console.error("Error:", error);
+        alert("Login failed! Backend not reachable.");
+    }
+}
+</script>
+
+</body>
+</html> -->
